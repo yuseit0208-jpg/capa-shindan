@@ -2,10 +2,10 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>キャパ診断</title>
-<meta name="claude:search" content="自分のキャパ（余力）を質問形式で確かめるアプリ。睡眠や移動の時間、抱えていることに1問ずつ答えると、器に水がたまる絵で使用率が表示され、あと引き受けられる時間と減らす候補がわかる。黄色い面に青い水の絵。ワークシート、セルフチェック、時間の棚卸し、capacity check quiz。">
+<meta name="claude:search" content="自分のキャパ（余力）を質問形式で確かめるアプリ。睡眠や移動の時間、抱えていることに1問ずつ答えると、器に水がたまる絵とタイプ名で結果が表示され、1週間の使い方の円グラフ、あと引き受けられる時間、減らす候補がわかる。表紙つき、黄色い面に青い水の絵。性格診断風のワークシート、セルフチェック、時間の棚卸し、capacity check quiz。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101a30);--ink:light-dark(#12203a,#eef3ff);--field:light-dark(#ffd24a,#1b2b50);--water:light-dark(#1d5fd0,#5b98ff);--on:light-dark(#fff,#0b1428);--soft:light-dark(#eaf1fd,#1d2b4b);--line:light-dark(#8493ad,#7487ad);--hot:light-dark(#c8321f,#ff8d7a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a30);--ink:light-dark(#12203a,#eef3ff);--field:light-dark(#ffd24a,#1b2b50);--water:light-dark(#1d5fd0,#5b98ff);--on:light-dark(#fff,#0b1428);--soft:light-dark(#eaf1fd,#1d2b4b);--line:light-dark(#8493ad,#7487ad);--hot:light-dark(#c8321f,#ff8d7a);--c0:light-dark(#257de0,#338ced);--c1:light-dark(#f47230,#e76624);--c2:light-dark(#00b894,#00a888);--c3:light-dark(#f2a600,#d28e05);--c4:light-dark(#ee7fac,#e24d8b);--c5:light-dark(#008a17,#0aac23);--c6:light-dark(#dfe5ef,#3a4868)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
@@ -28,9 +28,12 @@ main{display:grid;min-height:100vh;grid-template-rows:auto 1fr}
 #w{transition:y .4s,height .4s}
 .ask{padding:20px 20px 40px;width:100%;max-width:600px;margin:0 auto}
 @media(min-width:860px){main{grid-template:1fr/minmax(0,5fr) minmax(0,6fr)}.pic{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}.pic h1{font-size:22px}.pic svg{max-height:70vh;margin:0 auto;max-width:560px}.ask{align-self:center;padding-block:40px}}
+.tag{display:none}
+.home .pic{padding-top:max(26px,3vh)}.home .pic h1{font-size:clamp(46px,13vw,76px);line-height:1.1}.home .tag{display:block;font-size:17px;font-weight:700;margin-top:6px}.home #at,.home #lt,.home #ln{display:none}
+@media(min-width:860px){.home .pic h1{font-size:clamp(52px,7vw,84px)}}
 </style>
-<main>
-<div class="pic"><h1>キャパ診断</h1>
+<main id="main" class="home">
+<div class="pic"><h1>キャパ診断</h1><p class="tag">あなたの器、いまどれくらい入ってる？</p>
 <svg viewBox="0 0 320 250" role="img" aria-labelledby="cap"><title id="cap">器の大きさが使える時間、水が抱えている量</title>
 <rect y="226" width="320" height="24" fill="var(--ink)" opacity=".14"/>
 <ellipse id="pud" cx="160" cy="228" rx="0" ry="8" fill="var(--water)"/>
@@ -62,6 +65,17 @@ li.cut div{text-decoration:line-through;opacity:.65}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
 .note{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
 .ask h3{font-size:19px;margin-top:30px}.sm{font-size:14px}.hot{color:var(--hot)}
+.sec{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}
+.stack{display:grid;gap:10px;margin:18px 0 0}.stack button{min-height:54px;font-size:18px}
+ol{list-style:none;counter-reset:n;padding:0;margin:12px 0 0}ol li{counter-increment:n;align-items:flex-start;gap:12px;padding:12px 0}ol li::before{content:counter(n);flex:none;width:32px;height:32px;border-radius:50%;background:var(--field);font-weight:700;display:grid;place-items:center}ol b{display:block}ol li div{font-size:15px}
+.type{background:var(--field);border-radius:18px;padding:18px 18px 20px;margin-top:4px}.ask .type h2{font-size:clamp(28px,7.4vw,38px);line-height:1.2;margin:2px 0 8px}
+.gauge{margin:22px 0 4px}.gbar{position:relative;display:flex;height:22px;gap:2px}.gbar i{background:var(--soft)}.gbar i:first-child{border-radius:11px 0 0 11px}.gbar i:nth-child(4){border-radius:0 11px 11px 0}.gbar i.on{background:var(--water)}
+.gbar b{position:absolute;top:-7px;width:6px;height:36px;margin-left:-3px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.glab{display:flex;gap:2px;font-size:13px;line-height:1.3;margin-top:10px}.glab span{text-align:center}.glab .on{font-weight:700}
+dl{margin:16px 0 0}dl div{display:grid;grid-template-columns:7.2em 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--soft)}dt{font-weight:700}dd{margin:0}
+.pie{display:block;width:100%;max-width:520px;margin:10px auto 0;overflow:visible}.pie path{stroke:var(--bg);stroke-width:2;cursor:pointer}.pie polyline{fill:none;stroke:var(--line)}.pie text{fill:var(--ink);font-size:13px}.pie .v{font-weight:700}
+.pie .dim{opacity:.35}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}td,th{padding:8px 4px;border-top:1px solid var(--soft);text-align:right;font-weight:500}th:first-child,td:first-child{text-align:left}thead th{border:0;font-size:13px}tr.on{background:var(--soft)}td i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
 </style>
 <section class="ask" id="ask" aria-live="off"></section>
 </main>
@@ -76,9 +90,15 @@ const T=[
 const NAME=['睡眠','食事・風呂・身支度','家事・家族','移動','休み'];
 const BUR=['軽い','ふつう','ぐったり'];
 const SIG=[['余裕','返信が早い、趣味を楽しめる'],['注意','返信をためる、部屋が散らかる'],['限界','眠れない、小さなことで苛立つ、ミスが続く']];
-const LV=[['余裕あり','新しい頼まれごとを引き受けられます。'],['ちょうどいい','引き受けるなら、小さいものだけに。'],['いっぱい','引き受けるなら、何かを減らしてから。'],['超過','引き受けず、先に減らしましょう。']];
+const LV=[
+ ['余裕あり','まだ入る器','器にまだ余白があります。新しいことを入れる場所があります。','引き受けられます','やりたいことを先に入れる'],
+ ['ちょうどいい','ほどよく満ちた器','今の量で、ちょうどよく回せるくらいです。','小さいものだけにする','この量を保つ'],
+ ['いっぱい','ふちまできた器','あと少しで、こぼれそうな量です。','何かを減らしてからにする','下の候補から1つ減らす'],
+ ['超過','あふれている器','使える時間より、抱えている量のほうが多くなっています。','今は引き受けない','下の候補から減らし、人にも相談する']];
+const PN=['抱えていること','休み','睡眠','食事・身支度','家事・家族','移動','空き'];
+const SEC=['生活の時間','生活の時間','生活の時間','生活の時間','生活の時間','抱えていること','最近のサイン','診断結果'];
 const END=7,KEY='capa-v1';
-const fresh=()=>({step:0,t:[7,3,14,8,20],tasks:[],sign:null,d:blank(),nw:''});
+const fresh=()=>({step:-1,resume:0,t:[7,3,14,8,20],tasks:[],sign:null,d:blank(),nw:''});
 const blank=()=>({n:'',h:'',b:2,me:true});
 let s=fresh(),undo=null,msg='';
 const $=i=>document.getElementById(i),ask=$('ask');
@@ -92,19 +112,39 @@ const calc=()=>{
 };
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 const draw=()=>{
- const c=calc(),H=45+Math.min(1,c.A/100)*140,top=226-H,r=c.A?Math.min(1,c.B/c.A):(c.B?1:0),wh=(H-6)*r,over=c.B>c.A;
+ const home=s.step<0,c=home?{A:100,B:62}:calc();$('main').className=home?'home':'';
+ const H=45+Math.min(1,c.A/100)*140,top=226-H,r=c.A?Math.min(1,c.B/c.A):(c.B?1:0),wh=(H-6)*r,over=c.B>c.A;
  $('gl').setAttribute('d',`M90 ${top}V216Q90 226 100 226H220Q230 226 230 216V${top}`);
  $('gb').setAttribute('y',top);$('gb').setAttribute('height',H);
  $('w').style.y=(223-wh)+'px';$('w').style.height=wh+'px';$('w').setAttribute('y',223-wh);$('w').setAttribute('height',wh);
  const y=223-(H-6)*.85;$('ln').setAttribute('d',`M84 ${y}H236`);$('lt').setAttribute('y',y+5);
  $('pud').setAttribute('rx',over?120:0);
- $('sp').innerHTML=over?`<path d="M88 ${top-4}Q74 ${top-4} 74 ${top+16}V228H84V${top+18}Q84 ${top+8} 96 ${top+6}ZM232 ${top-4}Q246 ${top-4} 246 ${top+16}V228H236V${top+18}Q236 ${top+8} 224 ${top+6}Z"/><rect x="88" y="${top-5}" width="144" height="12" rx="6"/>`:'';
+ $('sp').innerHTML=over?`<path d="M88 ${top-4}Q74 ${top-4} 74 ${top+16}V228H84V${top+18}Q84 ${top+8} 96 ${top+6}ZM232 ${top-4}Q246 ${top-4} 246 ${top+16}V228H236V${top+18}Q236 ${top+8} 224 ${top+6}Z"/><rect x="88" y="${top-5}" width="144" height="12" rx="6"/>`:home?'<path d="M160 2q13 19 0 26q-13-7 0-26ZM132 34q9 13 0 18q-9-5 0-18ZM186 44q9 13 0 18q-9-5 0-18Z"/>':'';
  $('lt').setAttribute('x',over?254:242);
  $('at').textContent=`器＝使える時間 週${f(c.A)}時間`+(s.tasks.length?`　水＝抱えている量 ${f(c.B)}時間`:'');
 };
-const nav=(next='次へ')=>`<div class="nav">${s.step?'<button data-a="back">戻る</button>':''}<button class="go" data-a="next">${next}</button></div>`;
+const nav=(next='次へ')=>`<div class="nav"><button data-a="back">戻る</button><button class="go" data-a="next">${next}</button></div>`;
 const val=i=>i<2?`${f(s.t[i])}<small>時間/日</small>`:`${f(s.t[i])}<small>時間/週</small>`;
+const slices=()=>{const c=calc(),t=s.t,v=[c.B,t[4],t[0]*7,t[1]*7,t[2],t[3]],sum=v.reduce((a,b)=>a+b,0);return{v:[...v,Math.max(0,168-sum)],over:Math.max(0,sum-168),tot:Math.max(168,sum)}};
+const pie=()=>{const{v,tot}=slices(),cx=186,cy=150,R=90,pt=(a,r)=>[cx+r*Math.sin(a),cy-r*Math.cos(a)];let a=0,P='',lab=[];
+ v.forEach((x,i)=>{if(x<=0)return;const w=x/tot*2*Math.PI,m=a+w/2,[x0,y0]=pt(a,R),[x1,y1]=pt(a+w-1e-4,R);
+  P+=`<path data-p="${i}" style="fill:var(--c${i})" d="M${cx} ${cy}L${x0} ${y0}A${R} ${R} 0 ${w>Math.PI?1:0} 1 ${x1} ${y1}Z"><title>${PN[i]} ${f(x)}時間</title></path>`;
+  if(x/tot>=.04)lab.push({i,x,m,y:pt(m,R+12)[1],sd:Math.sin(m)>=0?1:-1});a+=w});
+ for(const sd of[1,-1]){const L=lab.filter(l=>l.sd===sd).sort((p,q)=>p.y-q.y);L.forEach((l,k)=>{l.y=Math.max(l.y,k?L[k-1].y+34:22)});for(let k=L.length-1;k>=0;k--)L[k].y=Math.min(L[k].y,k===L.length-1?284:L[k+1].y-34)}
+ return`<svg class="pie" viewBox="0 0 372 300" role="img" aria-label="1週間の時間の使い方の円グラフ。数字は下の表にもあります">${P}${lab.map(l=>{const d=Math.abs(l.y-cy),x=cx+l.sd*Math.max(18,Math.sqrt(Math.max(0,(R+12)**2-d*d))),[ex,ey]=pt(l.m,R+1);
+  return`<polyline points="${ex},${ey} ${x-l.sd*1},${l.y}"/><text x="${x+l.sd*3}" y="${l.y-2}" text-anchor="${l.sd>0?'start':'end'}">${PN[l.i]}<tspan class="v" x="${x+l.sd*3}" dy="15">${f(l.x)}時間</tspan></text>`}).join('')}</svg>`};
+const ptab=()=>{const{v,tot}=slices();return`<table><thead><tr><th>使い道</th><th>週の時間</th><th>1日平均</th><th>割合</th></tr></thead><tbody>${v.map((x,i)=>`<tr data-r="${i}"><td><i style="background:var(--c${i})"></i>${PN[i]}</td><td>${f(x)}</td><td>${f(x/7)}</td><td>${Math.round(x/tot*100)}％</td></tr>`).join('')}</tbody></table>`};
+const line=()=>{const c=calc();return c.free<0?`1週間のうち、抱えていることに${f(c.B)}時間使っています。新しいことを引き受ける余裕は、今はありません。`:`1週間のうち、抱えていることに${f(c.B)}時間使っています。あと引き受けられるのは、${f(c.free)}時間までです。`};
+const gauge=c=>{const z=[70,15,15,20],n=c.p<70?0:c.p<=85?1:c.p<=100?2:3,k=c.B>c.A?3:n;return`<div class="gauge" role="img" aria-label="使用率${c.A?c.p:'—'}％"><div class="gbar">${z.map((w,i)=>`<i class="${i===k?'on':''}" style="flex:${w}"></i>`).join('')}<b style="left:${Math.min(119,c.p)/1.2}%"></b></div><div class="glab">${['余裕<br>〜70％','適量<br>〜85','満杯<br>〜100','超過'].map((t,i)=>`<span class="${i===k?'on':''}" style="flex:${z[i]}">${t}</span>`).join('')}</div></div>`};
 const V={
+ home(){const q=s.resume;return`<h2 tabindex="-1">1週間の時間から、自分の余力をはかる</h2><p>7つの質問に答えると、あなたの器のタイプと、あと引き受けられる時間がわかります。</p>
+ <div class="stack">${q?`<button class="go" data-a="resume">${q===END?'前回の結果を見る':'続きから答える'}</button><button data-a="new">はじめから（前の答えは消えます）</button>`:'<button class="go" data-a="new">診断をはじめる</button>'}</div>
+ <h3>診断の流れ</h3><ol>
+ <li><div><b>生活の時間を答える（5問）</b>睡眠、身支度、家事、移動、休み。残りが「器の大きさ」になります。</div></li>
+ <li><div><b>抱えていることを書き出す（1問）</b>仕事、学業、頼まれごとなど。これが器に入る「水」です。</div></li>
+ <li><div><b>最近のサインを選ぶ（1問）</b>数字に出にくい疲れも確かめます。</div></li>
+ <li><div><b>結果を見る</b>器のタイプ、1週間の円グラフ、減らす候補が出ます。</div></li></ol>
+ <p class="sm" style="margin-top:14px">数字はだいたいで構いません。答えはこの端末のブラウザにだけ保存されます。</p>`},
  time(i){const q=T[i];return`<h2 tabindex="-1">${q[0]}</h2><p>${q[1]}</p>
  <div class="num"><button data-a="dec" aria-label="減らす">−</button><output id="out">${val(i)}</output><button data-a="inc" aria-label="増やす">＋</button></div>
  <input type="range" id="rng" aria-label="${NAME[i]}の時間" min="${q[3]}" max="${q[4]}" step="${i<2?.5:1}" value="${s.t[i]}">
@@ -122,25 +162,30 @@ const V={
  <div class="opts">${SIG.map((x,i)=>`<button data-a="sign" data-v="${i}" aria-pressed="${s.sign===i}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>${nav('結果を見る')}`},
  result(){const c=calc(),L=LV[c.lv];
  const li=s.tasks.map((t,i)=>({t,i})).sort((a,b)=>(a.t.me-b.t.me)||(b.t.b-a.t.b)||(b.t.h-a.t.h));
- return`<h2 tabindex="-1">${L[0]}</h2><p>${L[1]}</p>
- <div class="two"><div><div class="big">${c.A?c.p:'—'}<small>％</small></div><p class="sm">使用率（${f(c.B)} ÷ ${f(c.A)}時間）</p></div>
- <div><div class="big ${c.free<0?'hot':''}">${f(Math.abs(c.free))}<small>時間</small></div><p class="sm">${c.free<0?'85％の線を超えている量/週':'あと引き受けられる量/週'}</p></div></div>
+ const{over}=slices();
+ return`<div class="type"><p class="sm"><b>あなたの器のタイプは</b></p><h2 tabindex="-1">${L[1]}</h2><p>${L[2]}</p></div>
+ ${gauge(c)}
+ <div class="two"><div><div class="big">${c.A?c.p:'—'}<small>％</small></div><p class="sm">器に入っている量（${f(c.B)} ÷ ${f(c.A)}時間）</p></div>
+ <div><div class="big ${c.free<0?'hot':''}">${f(Math.abs(c.free))}<small>時間</small></div><p class="sm">${c.free<0?'ちょうどいい上限（85％）を超えている量/週':'あと引き受けられる量/週'}</p></div></div>
+ <dl><div><dt>判定</dt><dd>${L[0]}</dd></div><div><dt>頼まれたら</dt><dd>${s.sign===2?'今は引き受けない':L[3]}</dd></div><div><dt>まずやること</dt><dd>${s.sign===2?'休むことを優先する':L[4]}</dd></div></dl>
  ${c.A?'':'<p class="note">生活と休みだけで168時間を使い切っています。時間の答えを見直してください。</p>'}
  ${c.lv>c.base?`<p class="note">「ぐったり」が${c.C}件あるので、時間だけの判定より1段階きびしくしています。</p>`:''}
  ${s.sign===2?'<p class="note">限界のサインが出ています。数字に余裕があっても、新しいことは増やさず休むことを優先してください。続くときは、身近な人や医療機関、相談窓口に話してください。</p>':s.sign===1&&c.lv<2?'<p class="note">時間には余裕がありますが、注意のサインが出ています。引き受ける量は控えめに。</p>':''}
+ <h3>わたしの1週間の使い方</h3><p>${line()}</p>${pie()}${ptab()}
+ ${over?`<p class="note">合計が1週間の168時間を${f(over)}時間超えています。円は、超えた分も含めた割合です。</p>`:'<p class="sm" style="margin-top:8px">「空き」は急な用事に備える分も含むので、引き受けられる時間はそれより少なくなります。</p>'}
  ${li.length?`<h3>減らすとしたら？</h3><p class="sm">人に頼めるもの、負担の重いものから並べています。押すと、減らした場合の数字に変わります。</p>
  <ul>${li.map(({t,i})=>`<li class="${t.cut?'cut':''}"><div>${esc(t.n)}<small>${f(t.h)}時間/週・${BUR[t.b-1]}・${t.me?'自分だけ':'人に頼める'}</small></div><button data-a="cut" data-v="${i}" aria-pressed="${!!t.cut}">${t.cut?'戻す':'減らす'}</button></li>`).join('')}</ul>`:''}
  <h3>新しく頼まれたら？</h3><label for="nw">見積もり（時間/週）</label><input type="number" id="nw" inputmode="decimal" min="0" max="168" step="0.5" value="${esc(s.nw)}" placeholder="例：3"><p class="note" id="nr" role="status">${chk()}</p>
  <p class="sm" style="margin-top:24px">70％・85％・100％の区切りや1.5倍は、一般的な基準ではなく使い始めの目安です。答えはこの端末のブラウザにだけ保存されます。</p>
  <p role="status" class="sm">${msg}</p>
- <div class="nav"><button data-a="back">戻る</button><button class="go" data-a="copy">結果をコピー</button></div><div class="row" style="margin-top:10px"><button data-a="first">時間の答えを直す</button><button data-a="reset">${s.sure?'本当に全部消す':'最初からやり直す'}</button></div>`}
+ <div class="nav"><button data-a="back">戻る</button><button class="go" data-a="copy">結果をコピー</button></div><div class="row" style="margin-top:10px"><button data-a="first">時間の答えを直す</button><button data-a="reset">${s.sure?'本当に全部消す':'答えを消して表紙へ'}</button></div>`}
 };
 const chk=()=>{const h=parseFloat(s.nw),c=calc();if(!(h>0))return'時間を入れると、引き受けられるか判定します。見積もりは外れやすいので、1.5倍で計算します。';
  const n=h*1.5;if(n>c.free)return`収まりません。${f(n)}時間と見て、先に${f(n-c.free)}時間ぶん減らす必要があります。`;
  if(c.lv>1||s.sign===2)return`${f(n)}時間と見ても時間は収まりますが、負担が大きい状態です。先に1つ減らしてからにしましょう。`;
  return`収まります。${f(n)}時間と見ても、あと${f(c.free-n)}時間残ります。`};
 const render=focus=>{
- const k=s.step;ask.innerHTML=`<div class="prog" role="img" aria-label="${END+1}段階中${k+1}番目">${Array.from({length:END+1},(_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`+(k<5?V.time(k):k===5?V.tasks():k===6?V.sign():V.result());
+ const k=s.step;ask.innerHTML=k<0?V.home():`<div class="sec"><span>${SEC[k]}</span><span>${k<5?`${k+1} / 5問`:''}</span></div><div class="prog" role="img" aria-label="${END+1}段階中${k+1}番目">${Array.from({length:END+1},(_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`+(k<5?V.time(k):k===5?V.tasks():k===6?V.sign():V.result());
  draw();save();if(focus){ask.querySelector('h2').focus({preventScroll:true});scrollTo(0,0)}
 };
 const add=()=>{const d=s.d,h=parseFloat(d.h);if(!d.n.trim()){msg='名前を入れてください。';return false}
@@ -148,11 +193,13 @@ const add=()=>{const d=s.d,h=parseFloat(d.h);if(!d.n.trim()){msg='名前を入�
  s.tasks.push({n:d.n.trim(),h,b:d.b,me:d.me});s.d=blank();msg='';undo=null;return true};
 const setT=v=>{const q=T[s.step];s.t[s.step]=Math.min(q[4],Math.max(q[3],v));$('out').innerHTML=val(s.step);$('rng').value=s.t[s.step];draw();save()};
 const go=n=>{s.step=n;msg='';undo=null;s.sure=false;render(true)};
-const copyText=()=>{const c=calc();return[`キャパ診断：${LV[c.lv][0]}`,`使用率 ${c.A?c.p:'—'}％（抱えている量 ${f(c.B)}時間 ÷ 使える時間 ${f(c.A)}時間/週）`,c.free<0?`85％の線を ${f(-c.free)}時間 超過`:`あと引き受けられる量 ${f(c.free)}時間/週`,...s.tasks.map(t=>`・${t.n} ${f(t.h)}時間/週（${BUR[t.b-1]}）${t.cut?' → 減らす':''}`)].join('\n')};
+const copyText=()=>{const c=calc();const q=slices();return[`キャパ診断：${LV[c.lv][1]}（${LV[c.lv][0]}）`,line(),`使用率 ${c.A?c.p:'—'}％（抱えている量 ${f(c.B)}時間 ÷ 使える時間 ${f(c.A)}時間/週）`,c.free<0?`85％の線を ${f(-c.free)}時間 超過`:`あと引き受けられる量 ${f(c.free)}時間/週`,'','【1週間の使い方】',...q.v.map((x,i)=>`${PN[i]} ${f(x)}時間（${Math.round(x/q.tot*100)}％）`),'','【抱えていること】',...s.tasks.map(t=>`・${t.n} ${f(t.h)}時間/週（${BUR[t.b-1]}）${t.cut?' → 減らす':''}`)].join('\n')};
 ask.addEventListener('click',async e=>{
+ const sl=e.target.closest('[data-p]');if(sl){const on=!sl.classList.contains('sel');ask.querySelectorAll('[data-p]').forEach(x=>{x.classList.toggle('sel',on&&x===sl);x.classList.toggle('dim',on&&x!==sl)});ask.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',on&&x.dataset.r===sl.dataset.p));return}
  const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,v=b.dataset.v,st=s.step<2?.5:1;
  if(a==='inc')return setT(s.t[s.step]+st);if(a==='dec')return setT(s.t[s.step]-st);
- if(a==='back')return go(s.step-1);if(a==='first')return go(0);
+ if(a==='back'){if(!s.step)s.resume=s.tasks.length?END:0;return go(s.step-1)}
+ if(a==='resume')return go(s.resume);if(a==='new'){if(s.resume)s=fresh();return go(0)}if(a==='first')return go(0);
  if(a==='next'){if(s.step===5&&(s.d.n.trim()||s.d.h)&&!add())return render();return go(s.step+1)}
  if(a==='bur')s.d.b=+v;if(a==='me')s.d.me=!!v;
  if(a==='add'){const ok=add();render();if(ok)$('tn').focus();return}
@@ -161,7 +208,7 @@ ask.addEventListener('click',async e=>{
  if(a==='undo'){s.tasks.splice(undo.i,0,undo.t);undo=null}
  if(a==='sign')s.sign=s.sign===+v?null:+v;
  if(a==='cut')s.tasks[+v].cut=!s.tasks[+v].cut;
- if(a==='reset'){if(s.sure){s=fresh();return go(0)}s.sure=true}
+ if(a==='reset'){if(s.sure){s=fresh();return go(-1)}s.sure=true}
  if(a==='copy'){try{await navigator.clipboard.writeText(copyText());msg='コピーしました。'}catch(x){msg='コピーできませんでした。画面を長押しして選んでください。'}}
  render();
  const same=[...ask.querySelectorAll(`[data-a="${a}"]`)].find(x=>x.dataset.v===v);if(same)same.focus({preventScroll:true});
@@ -170,7 +217,7 @@ ask.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;
  if(i==='rng')return setT(+v);if(i==='tn')s.d.n=v;if(i==='th')s.d.h=v;if(i==='nw'){s.nw=v;$('nr').textContent=chk()}save()});
 ask.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&/^t[nh]$/.test(e.target.id)){e.preventDefault();if(e.target.id==='tn')$('th').focus();else{const ok=add();render();$(ok?'tn':'th').focus()}}});
 const start=d=>{let o=d&&d.t?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- if(o&&Array.isArray(o.t)&&o.t.length===5&&Array.isArray(o.tasks))s={...fresh(),...o,sure:false};render()};
+ if(o&&Array.isArray(o.t)&&o.t.length===5&&Array.isArray(o.tasks)){s={...fresh(),...o,sure:false};if(o!==d){if(s.step>=0)s.resume=s.step;s.step=-1}}render()};
 window.claude?.hot?.snapshot?.(()=>s);
 const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data??{});
 }
